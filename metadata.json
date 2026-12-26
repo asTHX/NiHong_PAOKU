@@ -1,0 +1,6 @@
+{
+  "name": "霓虹极速 · NEON PULSE",
+  "description": "一款赛博朋克风格3D安卓跑酷游戏，拥有霓虹雨夜都会视觉表现与节奏感强烈的实时合成电子音乐。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
