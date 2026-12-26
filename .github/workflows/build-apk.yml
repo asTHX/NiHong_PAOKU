@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag_name:
-        description: Existing Git tag to build and publish as a GitHub Release
+        description: Release tag to create or update, for example v1.0.0
         required: true
         type: string
 
@@ -22,7 +22,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
         with:
-          ref: ${{ github.ref_type == 'tag' && github.ref_name || inputs.tag_name }}
+          ref: ${{ github.ref }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v5
@@ -57,7 +57,7 @@ jobs:
           RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || inputs.tag_name }}
         run: |
           if ! gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
-            gh release create "$RELEASE_TAG" --title "$RELEASE_TAG" --generate-notes
+            gh release create "$RELEASE_TAG" --target "$GITHUB_SHA" --title "$RELEASE_TAG" --generate-notes
           fi
           cp android/app/build/outputs/apk/debug/app-debug.apk neon-pulse-debug.apk
           gh release upload "$RELEASE_TAG" neon-pulse-debug.apk --clobber
